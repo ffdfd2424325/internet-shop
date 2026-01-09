@@ -1,0 +1,142 @@
+@model IEnumerable<InternetShop.Models.Product>
+@{
+    ViewData["Title"] = "Каталог товаров";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="row mb-4">
+        <!-- Фильтры и поиск -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Фильтры</h5>
+                </div>
+                <div class="card-body">
+                    <form method="get" id="filterForm">
+                        <!-- Поиск -->
+                        <div class="mb-3">
+                            <label class="form-label">Поиск</label>
+                            <input type="text" name="searchString" class="form-control" value="@ViewBag.CurrentSearch" />
+                        </div>
+
+                        <!-- Категории -->
+                        <div class="mb-3">
+                            <label class="form-label">Категория</label>
+                            <select name="categoryId" class="form-select">
+                                <option value="">Все категории</option>
+                                @foreach (var category in ViewBag.Categories)
+                                {
+                                    <option value="@category.Id" selected="@(ViewBag.CurrentCategory == category.Id)">
+                                        @category.Name
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Цена -->
+                        <div class="mb-3">
+                            <label class="form-label">Цена</label>
+                            <div class="row">
+                                <div class="col">
+                                    <input type="number" name="minPrice" class="form-control" placeholder="От" value="@ViewBag.MinPrice" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" name="maxPrice" class="form-control" placeholder="До" value="@ViewBag.MaxPrice" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Сортировка -->
+                        <div class="mb-3">
+                            <label class="form-label">Сортировка</label>
+                            <select name="sortOrder" class="form-select">
+                                <option value="">По названию (А-Я)</option>
+                                <option value="name_desc" selected="@(ViewBag.CurrentSort == "name_desc")">По названию (Я-А)</option>
+                                <option value="price" selected="@(ViewBag.CurrentSort == "price")">По цене (возр.)</option>
+                                <option value="price_desc" selected="@(ViewBag.CurrentSort == "price_desc")">По цене (убыв.)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Применить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список товаров -->
+        <div class="col-md-9">
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <img src="/images/no-image.jpg" class="card-img-top" alt="Нет изображения" style="height: 200px; object-fit: cover;">
+                            }
+                            <div class="card-body">
+                                <h5 class="card-title">@item.Name</h5>
+                                <p class="card-text text-truncate">@item.Description</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    @if (item.DiscountPercentage.HasValue)
+                                    {
+                                        <div>
+                                            <span class="text-decoration-line-through text-muted">@item.Price.ToString("C")</span>
+                                            <span class="text-danger fs-5">@item.ActualPrice.ToString("C")</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="fs-5">@item.Price.ToString("C")</span>
+                                    }
+                                    <span class="badge bg-@(item.IsAvailable ? "success" : "danger")">
+                                        @(item.IsAvailable ? "В наличии" : "Нет в наличии")
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top-0">
+                                <div class="d-flex justify-content-between">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary">Подробнее</a>
+                                    @if (item.IsAvailable)
+                                    {
+                                        <a asp-controller="Cart" asp-action="Add" asp-route-id="@item.Id" class="btn btn-primary">
+                                            <i class="bi bi-cart-plus"></i> В корзину
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="row mt-4">
+            <div class="col">
+                <a asp-action="Create" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Добавить товар
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(function() {
+            // Автоматическое обновление при изменении фильтров
+            $('#filterForm select').change(function() {
+                $('#filterForm').submit();
+            });
+        });
+    </script>
+} 

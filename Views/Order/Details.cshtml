@@ -1,0 +1,30 @@
+@model Order
+@{
+    ViewData["Title"] = "Детали заказа";
+}
+<h2>Детали заказа</h2>
+<p>Номер заказа: @Model.Id</p>
+<p>Дата: @Model.OrderDate.ToString("g")</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Product.Name</td>
+            <td>@item.Price ₽</td>
+            <td>@item.Quantity</td>
+            <td>@(item.Price * item.Quantity) ₽</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<h4>Итого: @Model.Total ₽</h4>
+<a asp-action="History" class="btn btn-primary">К списку заказов</a> 

@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<!-- Главный баннер -->
+<div class="container-fluid p-0">
+    <div class="position-relative">
+        <div class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/images/banner.jpg" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="banner">
+                    <div class="carousel-caption text-start position-absolute top-50 translate-middle-y" style="left: 10%;">
+                        <h1 class="display-4">Добро пожаловать в наш магазин</h1>
+                        <p class="lead">Широкий выбор товаров по доступным ценам</p>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg">Перейти в каталог</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Преимущества -->
+<div class="container mt-5">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="text-center">
+                <i class="bi bi-truck display-4 text-primary"></i>
+                <h3 class="h5 mt-3">Быстрая доставка</h3>
+                <p class="text-muted">Доставляем заказы по всей России</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="text-center">
+                <i class="bi bi-shield-check display-4 text-primary"></i>
+                <h3 class="h5 mt-3">Гарантия качества</h3>
+                <p class="text-muted">Только проверенные товары</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="text-center">
+                <i class="bi bi-credit-card display-4 text-primary"></i>
+                <h3 class="h5 mt-3">Удобная оплата</h3>
+                <p class="text-muted">Различные способы оплаты</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="text-center">
+                <i class="bi bi-headset display-4 text-primary"></i>
+                <h3 class="h5 mt-3">Поддержка 24/7</h3>
+                <p class="text-muted">Всегда готовы помочь</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Категории -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Популярные категории</h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="1" class="text-decoration-none">
+                <div class="card h-100">
+                    <img src="/images/categories/electronics.jpg" class="card-img-top" alt="Электроника" style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Электроника</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="2" class="text-decoration-none">
+                <div class="card h-100">
+                    <img src="/images/categories/clothes.jpg" class="card-img-top" alt="Одежда" style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Одежда</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="3" class="text-decoration-none">
+                <div class="card h-100">
+                    <img src="/images/categories/books.jpg" class="card-img-top" alt="Книги" style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Книги</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="4" class="text-decoration-none">
+                <div class="card h-100">
+                    <img src="/images/categories/sport.jpg" class="card-img-top" alt="Спорт" style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Спорт</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Подписка на новости -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h2>Подпишитесь на наши новости</h2>
+            <p class="text-muted">Будьте в курсе наших акций и новых поступлений</p>
+            <form class="row g-3 justify-content-center">
+                <div class="col-auto">
+                    <input type="email" class="form-control" placeholder="Ваш email">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

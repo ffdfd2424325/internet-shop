@@ -1,0 +1,40 @@
+@model Cart
+@{
+    ViewData["Title"] = "Корзина";
+}
+<h2>Корзина</h2>
+@if (Model.Items != null && Model.Items.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Количество</th>
+                <th>Сумма</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Price ₽</td>
+                <td>@item.Quantity</td>
+                <td>@(item.Price * item.Quantity) ₽</td>
+                <td>
+                    <a asp-action="Remove" asp-route-itemId="@item.Id" class="btn btn-danger btn-sm">Удалить</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <h4>Итого: @Model.Total ₽</h4>
+    <a asp-controller="Order" asp-action="Create" class="btn btn-success">Оформить заказ</a>
+    <a asp-controller="Order" asp-action="History" class="btn btn-link">Мои заказы</a>
+}
+else
+{
+    <p>Корзина пуста.</p>
+} 
